@@ -3,7 +3,7 @@ skala = 60;             %skala czasu (wszystkie czasy w minutach)
 %gdy n=60, to Max step size daæ 0.1 
 schemat = 'KociolBud3CvwCvg';        
 IlePom = 3;                     %ile pomieszczen
-czas = 3000; czas_skok = 500;
+czas = 100; czas_skok = 500;
 %----------------------------------------------------
 kolor = 'rgbcm'; linia = ['- '; '--'; ': '];
 KociolBud_skryptWN;                             %obliczenia parametrow (warunki nominalne), nazwa schematu
@@ -33,7 +33,7 @@ Az = (TgzN - TzewN) / (TwewN - TzewN);
 Bz = (TgzN - TwewN) / (TwewN - TzewN);
 
 %===================== Histereza ====================
-h_rel = 14;
+h_rel = 4;
 
 
 %-------------------------------------------------------

@@ -1,0 +1,32 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\begin{document}
+\begin{center}\Large\bfseries Regulacja dwustawna -- RB i RP\end{center}
+
+\section*{Cel i warunki}
+Porównanie regulacji bezpośredniej (RB, PV $=T_{wew}$) i pogodowej (RP, PV $=T_{kz}$) z regulatorem dwupołożeniowym (przekaźnik) przy skoku wartości zadanej $T_{wew}$ o $+1\,^\circ$C w chwili 20~min.
+Obiekt: kocioł + budynek (3 pomieszczenia). $T_{zew0}=T_{zewN}+1$, $Q_{k0}=Q_{kN}$, $Q_{k,max}=1{,}2\,Q_{kN}$, czas symulacji 100~min.
+Histereza przekaźnika: $h=14$ oraz mniejsza, $h=3$.
+
+\section*{Wyniki}
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth]{rys/h14.pdf}
+\caption{RB i RP, $h=14$.}
+\end{figure}
+\begin{figure}[h!]\centering
+\includegraphics[width=\textwidth]{rys/h3.pdf}
+\caption{RB i RP, $h=3$.}
+\end{figure}
+
+\section*{Wnioski}
+\begin{itemize}
+\item $h=14$: w RB przekaźnik przez całe 100~min nie włącza grzania ($Q_k=0$), a $T_{wew}$ spada z 21 do ok.\ 16,5$^\circ$C. W RP grzanie włącza się po ok.\ 2~min i pozostaje włączone, $T_{wew}$ rośnie powoli (ok.\ 21,8$^\circ$C); przełączeń nie ma.
+\item $h=3$: w RB grzanie włącza się dopiero po ok.\ 77~min, gdy $T_{wew}$ spadła do ok.\ 17$^\circ$C -- duża bezwładność obiektu i pomiar w pomieszczeniu dają duże odchyłki. W RP przekaźnik przełącza się często (okres ok.\ 1--2~min), $T_{kz}$ waha się w kilkustopniowym paśmie, a $T_{wew}$ pozostaje blisko wartości zadanej (ok.\ 20,9--21,05$^\circ$C).
+\item RP lepiej utrzymuje $T_{wew}$ niż RB, kosztem częstych przełączeń. Mniejsza histereza zawęża pasmo wahań, ale zwiększa częstotliwość przełączeń.
+\item Skok wartości zadanej o 1$^\circ$C jest w 100~min praktycznie niewidoczny na tle powolnej dynamiki $T_{wew}$ (stała czasowa rzędu 1000~min).
+\end{itemize}
+\end{document}

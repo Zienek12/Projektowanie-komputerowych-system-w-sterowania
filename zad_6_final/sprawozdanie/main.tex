@@ -1,0 +1,128 @@
+\input{header}
+
+\usepackage{amsmath}
+
+\begin{document}
+
+\frontpage{%
+    Projektowanie komputerowych systemów sterowania
+}{%
+    Informatyczne Systemy Automatyki
+}{%
+    Poniedziałek 11:15
+}{-}{-}{%
+    Adrian Zienkiewicz 280147, Oleh Marushchak 280065
+}{}{}{%
+    6
+}
+
+\pagestyle{empty}
+
+% =========================================================
+\section{Regulator PI z nasyceniem i ograniczeniem całkowania}
+% =========================================================
+Zrealizowano własny regulator PI z prostych bloków Simulinka (Sum, Gain, Integrator, Saturation).
+Ograniczenie całkowania wykorzystuje sprzężenie zwrotne od nasycenia:
+\begin{align}
+    u_1 &= K_p e + u_i, \qquad e = SP - PV,\\
+    \dot{u}_i &= k_i \bigl(e - K_a (u_1 - u)\bigr), \qquad k_i = \frac{K_p}{T_i},\\
+    u &= \mathrm{sat}(u_1,\; u_{\min},\; u_{\max}).
+\end{align}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{grafiki/schemat_PI.png}
+    \caption{Schemat własnego regulatora PI.}
+    \label{fig:schemat}
+\end{figure}
+
+% =========================================================
+\section{Warunki badań}
+% =========================================================
+\begin{itemize}
+    \item Regulacja bezpośrednia: $PV = T_{kz}$, $CV = u = Q_k$.
+    \item Wybrane nastawy (Ziegler--Nichols): $K_p = 189.6$, $T_i = 524\,\mathrm{min}$.
+    \item Ograniczenia: $0 \le Q_k \le 15\,000\,\mathrm{W}$.
+    \item Punkt pracy: $Q_{k0} = 12\,000\,\mathrm{W}$, $T_{kz0} = 69\,^\circ\mathrm{C}$, bez zakłóceń.
+    \item Skok SP o $+30\,^\circ\mathrm{C}$ w chwili $500\,\mathrm{min}$, powrót w chwili $2500\,\mathrm{min}$.
+\end{itemize}
+
+\textbf{Scenariusz II:} podwyższona wartość zadana wymaga mocy
+$Q_k \approx 16\,091\,\mathrm{W} > Q_{\max}$. Początkowa i końcowa wartość CV mieści się w zakresie regulacji.
+
+\newpage
+% =========================================================
+\section{Porównanie trzech przypadków}
+% =========================================================
+Porównano: regulator bez ograniczeń, z samym nasyceniem ($K_a = 0$) oraz z antywindupem ($K_a = 10/K_p$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{grafiki/porownanie_3_przypadkow.png}
+    \caption{Zmienna procesowa (PV) i sterująca (CV). Przy podniesionym SP przebiegi PV dla przypadków 2 i 3 pokrywają się.}
+    \label{fig:porownanie}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Wskaźniki dla trzech przypadków}
+    \label{tab:przypadki}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{l c c c}
+        \toprule
+        \textbf{Przypadek} & \textbf{max $u_1$ [W]} & \textbf{$t_r$ [min]} & \textbf{IAE}\\
+        \midrule
+        Bez ograniczeń & 17\,688 & 2211 & 21\,251\\
+        Nasycenie & 21\,246 & 2990 & 42\,412\\
+        Antywindup & 17\,688 & 1215 & 25\,781\\
+        \bottomrule
+    \end{tabular}
+
+    \smallskip
+    {\small $t_r$ -- czas regulacji po powrocie SP (pasmo $\pm 0.6\,^\circ\mathrm{C}$, tj. 2\% skoku);\\
+    IAE -- całka z modułu uchybu dla całej symulacji.}
+\end{table}
+
+\newpage
+% =========================================================
+\section{Wpływ współczynnika $K_a$}
+% =========================================================
+Stała czasowa ,,odwijania'' całki wynosi $T_t = \dfrac{T_i}{K_p K_a}$ -- im większe $K_a$, tym szybsze działanie antywindupu.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\linewidth]{grafiki/wplyw_Ka.png}
+    \caption{Wpływ $K_a$ na PV, CV oraz sygnał przed nasyceniem $u_1$.}
+    \label{fig:ka}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Wskaźniki dla różnych wartości $K_a$}
+    \label{tab:ka}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{l c c c}
+        \toprule
+        \textbf{$K_a$} & \textbf{max $u_1$ [W]} & \textbf{$t_r$ [min]} & \textbf{IAE}\\
+        \midrule
+        $0$       & 21\,246 & 2990 & 42\,412\\
+        $0.1/K_p$ & 20\,083 & 2840 & 39\,239\\
+        $1/K_p$   & 17\,688 & 2010 & 29\,368\\
+        $10/K_p$  & 17\,688 & 1215 & 25\,781\\
+        $100/K_p$ & 17\,688 & 1101 & 25\,879\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% =========================================================
+\section{Wnioski}
+% =========================================================
+\begin{enumerate}
+    \item \textbf{Bez ograniczeń:} regulator żąda mocy większej niż $15\,\mathrm{kW}$, więc przypadek ten jest tylko punktem odniesienia.
+    \item \textbf{Samo nasycenie:} całka narasta mimo ograniczenia CV (windup), $u_1$ dochodzi do ok. $21\,\mathrm{kW}$. Po powrocie SP kocioł jeszcze przez ok. $70\,\mathrm{min}$ grzeje pełną mocą.
+    \item \textbf{Antywindup:} ogranicza narastanie całki. Regulator reaguje od razu po zmianie SP, a $t_r$ maleje z $2990$ do $1215\,\mathrm{min}$.
+    \item \textbf{Wpływ $K_a$:} małe $K_a$ działa słabo. Zwiększanie $K_a$ skraca $t_r$, ale powyżej $10/K_p$ zysk jest niewielki, a IAE już nie maleje.
+    \item \textbf{Zbyt duże $K_a$} ($100/K_p$): po skoku SP całka jest redukowana zbyt mocno i moc chwilowo spada poniżej $Q_{\max}$. Dla badanych wartości dobrym wyborem jest $K_a = 10/K_p$.
+\end{enumerate}
+
+\end{document}
