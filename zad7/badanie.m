@@ -51,7 +51,6 @@ for i = 1:4
     if i ~= 4
         plot(out,aTwew(i));
         title("Temeperatura w pomieszczeniu {i}")
-        legend('Location', 'southeast');
         xlabel('Czas[min]');
         ylabel('Temperatura');
     else
