@@ -18,7 +18,7 @@ Qk0 = QkN*1;
 Fg0 = [1, 1, 1] .* FgN;
 Qd0 = [0, 0, 0];                                   
 KociolBud_skryptP0;
-dTzew = 1;
+dTzew = 0;
 dQk = 0*QkN;
 dFg = [0, 0, 0] .* FgN;    
 dQd = [0, 0, 0] .* QgN;    
@@ -31,25 +31,25 @@ Sp2 = 21;
 Sp3 = 19;
 Sp = 20;
 
-dSp1 = 0;
-dSp2 = 0;
-dSp3 = 0;
+dSp1 = 10;
+dSp2 = -2;
+dSp3 = 4;
 dSp = 0;
 
-Kp = 0; Ki = 0;
-Kp1 = 0; Ki1 = 0;
-Kp2 = 0; Ki2 = 0;
-Kp3 = 0; Ki3 = 0;
+Kp = 0.520785; Ki = 0.0000833821;
+Kp1 = 0.0155311; Ki1 = 0.000226564;
+Kp2 = 0.0155311; Ki2 = 0.000226564;
+Kp3 = 0.0155311; Ki3 = 0.000226564;
 
 [out] = sim(schemat, czas);
-aTwew = [aTwew_1, aTwew_2, aTwew_3];
+aTwew = {aTwew_1, aTwew_2, aTwew_3};
 
 for i = 1:4
 
     figure(1);
     subplot(2,2,i);
     if i ~= 4
-        plot(out,aTwew(i));
+        plot(out,aTwew{i});
         title("Temeperatura w pomieszczeniu {i}")
         xlabel('Czas[min]');
         ylabel('Temperatura');
