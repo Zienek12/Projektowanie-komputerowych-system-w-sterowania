@@ -43,8 +43,8 @@ __MWOPC_PART_BEGIN__ /metadata/coreProperties.xml
   <dcterms:created xsi:type="dcterms:W3CDTF">2010-05-10T11:24:31Z</dcterms:created>
   <dc:creator>Mateusz</dc:creator>
   <cp:lastModifiedBy>andos</cp:lastModifiedBy>
-  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-07T11:36:44Z</dcterms:modified>
-  <cp:revision>31.8</cp:revision>
+  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-14T09:48:32Z</dcterms:modified>
+  <cp:revision>31.17</cp:revision>
   <cp:version>R2025b</cp:version>
 </cp:coreProperties>
 
@@ -115,7 +115,7 @@ __MWOPC_PART_BEGIN__ /simulink/blockdiagram.xml
     <ConfigManagerSettings>
       <P Name="ModifiedByFormat">%&lt;Auto&gt;</P>
       <P Name="ModifiedDateFormat">%&lt;Auto&gt;</P>
-      <P Name="ModelVersionFormat">%&lt;AutoIncrement:31.8&gt;</P>
+      <P Name="ModelVersionFormat">%&lt;AutoIncrement:31.17&gt;</P>
     </ConfigManagerSettings>
     <EditorSettings>
       <P Name="LibraryLinkDisplay">none</P>
@@ -3602,6 +3602,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
 <System>
   <P Name="Location">[-1, -7, 1280, 673]</P>
   <P Name="Open">on</P>
+  <P Name="ZoomFactor">80</P>
   <P Name="ReportName">simulink-default.rpt</P>
   <P Name="SIDHighWatermark">484</P>
   <Block BlockType="SubSystem" Name="Bud3Koc" SID="158">
@@ -3874,7 +3875,6 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
   <Block BlockType="ManualSwitch" Name="Manual Switch" SID="423">
     <P Name="Position">[235, -13, 265, 23]</P>
     <P Name="ZOrder">16</P>
-    <P Name="CurrentSetting">0</P>
   </Block>
   <Block BlockType="ManualSwitch" Name="Manual Switch1" SID="430">
     <P Name="Position">[335, 337, 365, 373]</P>
@@ -3889,7 +3889,6 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
   <Block BlockType="ManualSwitch" Name="Manual Switch3" SID="469">
     <P Name="Position">[225, 577, 255, 613]</P>
     <P Name="ZOrder">41</P>
-    <P Name="CurrentSetting">0</P>
   </Block>
   <Block BlockType="SubSystem" Name="PI_MS" SID="439">
     <PortCounts in="1" out="1"/>
@@ -4414,9 +4413,9 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
           <P Name="ViewObjType" Class="char">SimulinkTopLevel</P>
           <P Name="LoadSaveID" Class="char">0</P>
           <P Name="Extents" Class="double">[1864.0, 682.0]</P>
-          <P Name="ZoomFactor" Class="double">1.0</P>
-          <P Name="Offset" Class="double">[-320.49999999999983, -82.999999999999972]</P>
-          <P Name="SceneRectInView" Class="double">[-320.49999999999983, -82.999999999999972, 1242.6666666666667, 454.66666666666669]</P>
+          <P Name="ZoomFactor" Class="double">0.79999999999999993</P>
+          <P Name="Offset" Class="double">[-543.13333333333617, 135.2000000000003]</P>
+          <P Name="SceneRectInView" Class="double">[-543.13333333333617, 135.2000000000003, 1553.3333333333335, 568.33333333333337]</P>
         </Object>
         <Object ObjectID="6">
           <P Name="IsActive" Class="logical">0</P>
@@ -4490,7 +4489,7 @@ __MWOPC_PART_BEGIN__ /simulink/windowsInfo.xml
       <Array PropName="PersistedApps" Type="Cell" Dimension="0*1"/>
       <P Name="WindowUuid" Class="char">d59d4f33-a7c6-497a-a7bf-ae85119409ec</P>
     </Object>
-    <P Name="BDUuid" Class="char">12f2f229-cfb3-464c-a259-775503dbe369</P>
+    <P Name="BDUuid" Class="char">8034408f-99b3-4ee6-bd8a-be512f0d85bf</P>
   </Object>
 </WindowsInfo>
 

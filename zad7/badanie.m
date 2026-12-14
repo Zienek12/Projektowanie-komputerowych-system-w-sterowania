@@ -18,7 +18,7 @@ Qk0 = QkN*1;
 Fg0 = [1, 1, 1] .* FgN;
 Qd0 = [0, 0, 0];                                   
 KociolBud_skryptP0;
-dTzew = -1000000;
+dTzew = 1;
 dQk = 0*QkN;
 dFg = [0, 0, 0] .* FgN;    
 dQd = [0, 0, 0] .* QgN;    
@@ -34,9 +34,9 @@ Sp = 20;
 dSp1 = 0;
 dSp2 = 0;
 dSp3 = 0;
-dSp = 2;
+dSp = 0;
 
-Kp = 151.45; Ki = 2.26331;
+Kp = 3808000; Ki = 285900;
 Kp1 = 0.0155311; Ki1 = 0.000226564;
 Kp2 = 0.0155311; Ki2 = 0.000226564;
 Kp3 = 0.0155311; Ki3 = 0.000226564;
@@ -45,9 +45,11 @@ Kp3 = 0.0155311; Ki3 = 0.000226564;
 aTwew = {aTwew_1, aTwew_2, aTwew_3};
 
 for i = 1:4
-
     figure(1);
+    
     subplot(2,2,i);
+    hold on; grid on;
+    
     if i ~= 4
         plot(out,aTwew{i});
         title(sprintf('Temperatura w pomieszczeniu %d', i));
